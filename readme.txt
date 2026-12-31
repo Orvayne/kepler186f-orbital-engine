@@ -68,6 +68,21 @@ All tunable parameters have physically motivated defaults. The flags are:
   --ecc        <0.0-0.99>   Orbital eccentricity. Default: 0.0.
   --tidal-q    <value>      Tidal dissipation factor Q. Default: 100.
 
+
+FORMAL VERIFICATION
+
+The repository also contains an independent Lean 4 specification under formal/.
+It proves mathematical identities and consequences for the orbital, flux,
+thermal, tidal, and habitable-zone models. It does not participate in the C
+build or runtime and does not replace numerical verification.
+
+  $ make formal-check
+
+This requires Lean 4 and Lake. The Lean toolchain and Mathlib version are pinned
+in formal/lean-toolchain and formal/lakefile.lean. Formal/README.md documents
+the proof scope and explicitly lists numerical routines that are outside the
+formal model.
+
 The eccentricity of Kepler-186f is currently unconstrained by observations.
 The albedo has no direct measurement. Both defaults are the most conservative
 reasonable assumption given the available data.

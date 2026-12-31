@@ -28,4 +28,8 @@ $(TARGET): $(OBJS)
 clean:
 	rm -f $(OBJS) $(TARGET)
 
-.PHONY: all clean
+.PHONY: all clean formal-check
+
+# Optional: build the Lean 4 formal proofs in formal/ (needs Lean/Lake). Not part of `make` or `make all`.
+formal-check:
+	cd formal && lake build
